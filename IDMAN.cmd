@@ -4,7 +4,7 @@ title IDMAN Utility - ZERISO
 color 0D
 
 ::----------------------------------------------------------------------------
-::  IDMAN - an IDM Activation Script (IAS)
+::  IDMAN Utility + IDM Activation Script (IAS)
 ::  Maintained by ZERISO  --  Git: https://github.com/zzeriso/IDMAN
 ::
 ::  Detect, launch, close, diagnose, install,
@@ -14,8 +14,8 @@ color 0D
 ::----------------------------------------------------------------------------
 ::  01. CONFIG
 ::----------------------------------------------------------------------------
-set "iasver=1.4"
-set "REPO_URL=https://github.com/zzeriso/IDMAN"
+set "version=4.0"
+set "REPO_URL=https://github.com/zzeriso"
 set "OFFICIAL_SITE=https://github.com/zzeriso/IDMAN"
 set "OFFICIAL_URL=https://www.internetdownloadmanager.com/download.html"
 set "WINGET_PKG=Tonec.InternetDownloadManager"
@@ -329,33 +329,31 @@ echo:
 call :_color %_Purple% "================================================================"
 call :_color %_PurpleB% "                    IDMAN UTILITY By ZERISO                     "
 call :_color %_Purple% "================================================================"
-echo:
 if defined IDM_EXE (
-echo  IDM status   : Installed
-echo  Location     : "!IDM_EXE!"
-if defined IDM_VERSION echo  Version      : !IDM_VERSION!
+echo  - IDM status   : Installed
+echo  - Location     : "!IDM_EXE!"
+if defined IDM_VERSION echo  - Version      : !IDM_VERSION!
 ) else (
 echo  IDM status   : Not detected
 )
-if defined IDM_SERIAL (echo  Registration : !IDM_SERIAL!) else (echo  Registration : no serial set)
-if defined IDM_FREEZE echo  Trial freeze : !IDM_FREEZE!
+if defined IDM_SERIAL (echo  Registration : !IDM_SERIAL!) else (echo  - Registration : no serial set)
+if defined IDM_FREEZE echo  - Trial freeze : !IDM_FREEZE!
 ::----------------------------------------------------------------
 call :_color %_Purple% "----------------------------------------------------------------"
 call :_color %_Purple% "  [1] Launch Internet Download Manager"
 call :_color %_Purple% "  [2] Close IDM"
 call :_color %_Purple% "  [3] Refresh installation detection"
-call :_color %_Purple% "  [4] Run system and IDM diagnostics"
-call :_color %_Purple% "  [5] Activate IDM [registration]"
+call :_color %_Purple% "  [4] Run system and IDM diagnostics [*stable: new feature/updated]"
+call :_color %_Purple% "  [5] Activate IDM / registration [beta: early testing stage]"
 call :_color %_Purple% "  [6] Freeze 30 day trial period"
 call :_color %_Purple% "  [7] Reset activation / trial"
-call :_color %_Purple% "  [8] Direct Install IDM [new features*]"
-call :_color %_Purple% "  [9] Help - Go to Repo"
-call :_color %_Purple% "  [0] Exit [BUH-BYE ZERISO!!!]"
+call :_color %_Purple% "  [8] Direct Install IDM [*stable: new feature]"
+call :_color %_Purple% "  [9] Help - Go to Repo [*modified upon request]"
+call :_color %_Purple% "  [0] Exit [BUH-BYE ZERISO^!^!^!]"
 call :_color %_Purple% "----------------------------------------------------------------"
-echo:
 call :_color2 %_Purple% "  ZERISO'S GITHUB: " %_Green% "!REPO_URL!"
-echo:
-choice /C 1234567890 /N /M " Select an option: "
+call :_color %_Purple% "----------------------------------------------------------------"
+choice /C 1234567890 /N /M " - Select an option: "
 if errorlevel 10 goto :END
 if errorlevel 9 goto :OPEN_SITE
 if errorlevel 8 goto :INSTALL_IDM
