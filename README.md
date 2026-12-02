@@ -1,22 +1,24 @@
 # IDMAN Utility
 
-A single-file Windows batch utility for managing Internet Download Manager (IDM). It provides installation detection, installation, launch and process management, system diagnostics, and registry-based trial and activation management — all through a simple menu.
+A single-file Windows batch utility for managing Internet Download Manager (IDM). It provides installation detection, direct installation, launch and process management, system diagnostics, and registry-based trial and activation management — all through a simple, organized menu.
 
-Maintained by **ZERISO** — [ZERISO](https://github.com/zzeriso)
-Repo **IDMAN** Link: — [IDMAN](https://github.com/zzeriso/IDMAN)
+Maintained by **ZERISO** — [ZERISO](https://github.com/zzeriso)  
+Project Repository — [IDMAN](https://github.com/zzeriso/IDMAN)
+
+---
 
 ## Changelog
 
-**Version 3.5**
+**Version 4.0**
 
-- Reorganized the script into numbered sections.
-- Restored the WindowsApps directory to `PATH`.
-- Aligned menu labels and option dispatch.
-- Fixed launch failures caused by an incorrectly appended `-OutFile` argument.
-- Fixed winget detection, banner formatting, duplicate diagnostic output and menu colour conflicts.
-- Added direct IDM installation through winget, with an official download-page fallback.
-- Improved diagnostics with HKLM registry checks and temporary-directory write tests.
-- Added a startup line-ending warning.
+- Refined and reorganized the code structure for better readability, maintainability and understanding.
+- Improved the user interface with cleaner formatting, separators and better menu readability.
+- Added hyphens (`-`) to status information and other output sections for improved visual consistency.
+- Added direct IDM installation through winget. Stable, tested and working.
+- Promoted System & IDM Diagnostics from alpha to stable. Functionality has been tested and verified.
+- Updated menu labels, feature descriptions and status indicators.
+- Modified the repository link and Help option to redirect users to the official IDMAN project page instead of the maintainer's personal GitHub profile, as requested.
+- Refined installation detection, menu organization and option handling.
 
 ---
 
@@ -27,21 +29,25 @@ Repo **IDMAN** Link: — [IDMAN](https://github.com/zzeriso/IDMAN)
 - **Direct Installation:** Installs IDM through winget or opens the official download page as a fallback.
 - **Process Management:** Launches and force-closes IDM without manually locating its executable.
 - **System Diagnostics:** Checks Windows version, architecture, administrator privileges, PowerShell, Null service, IDM processes, CLSID entries, registry keys and temporary-directory access. Generates a diagnostic report.
-- **Trial Freeze:** Prevents the trial countdown from advancing through registry protection.
+- **Trial Freeze:** Applies registry restrictions to manage the trial countdown.
 - **Activation Management:** Provides registry-based activation and trial-state management.
 - **Reset & Backup:** Resets activation and trial data after exporting registry backups.
 - **Update Persistence:** Designed to preserve trial-freeze and activation changes across IDM updates.
 - **Single-File Design:** Includes embedded PowerShell support without requiring external script files.
 
+---
+
 ## Installation & Usage
 
 1. Install [Internet Download Manager](https://www.internetdownloadmanager.com/) or use option **8**.
-2. Download `IDMAN.cmd`.
+2. Download `IDMAN.cmd` from the [IDMAN repository](https://github.com/zzeriso/IDMAN).
 3. Place it in a permanent folder, not inside an archive or `%TEMP%`.
 4. Run the script and confirm the UAC prompt.
 5. Select the required option from the main menu.
 
 **Note:** The script automatically relaunches with the appropriate architecture and administrator privileges. A normal double-click is sufficient once UAC is confirmed.
+
+---
 
 ## Available Options
 
@@ -57,17 +63,23 @@ Force-closes `IDMan.exe` and reports its process status.
 
 Re-scans the registry and standard installation paths to update IDM detection.
 
-**4 — Run System & IDM Diagnostics**
+**4 — Run System & IDM Diagnostics** `[Stable]`
 
-Runs read-only system and IDM checks and saves a timestamped report in `%TEMP%`.
+Runs system and IDM checks and saves a timestamped diagnostic report in `%TEMP%`.
 
-**5 — Activate IDM**
+- Stable and tested.
+- Includes system, registry, process and environment checks.
+- Generates a diagnostic report for troubleshooting.
+
+**5 — Activate IDM / Registration** `[Beta]`
 
 Attempts registry-based activation by generating registration details, writing registry values and applying CLSID key restrictions.
 
-- Currently unreliable; IDM may still display a registration warning.
+- Currently in early testing.
+- Not guaranteed to work on every IDM installation.
+- IDM may still display a registration warning.
 
-**6 — Freeze Trial**
+**6 — Freeze 30-Day Trial Period**
 
 Applies registry restrictions to prevent the 30-day trial countdown from advancing.
 
@@ -80,25 +92,30 @@ Applies registry restrictions to prevent the 30-day trial countdown from advanci
 Backs up the relevant CLSID registry keys, removes stored activation and trial values, and restores the `AdvIntDriverEnabled2` key.
 
 - May resolve activation-related issues.
-- Backups are saved with timestamps in `%SystemRoot%\Temp`.
+- Backups are saved with timestamps in `%SystemRoot%\Temp%`.
 
-**8 — Direct Install IDM [winget]**
+**8 — Direct Install IDM** `[Stable]`
 
 Installs IDM using its exact winget package ID:
 
 `Tonec.InternetDownloadManager`
 
 - Automatically resolves the winget executable.
-- Opens the official download page if winget is unavailable.
+- Opens the official IDM download page if winget is unavailable.
 - Refreshes installation detection after installation.
+- Stable and tested.
 
-**9 — Help — ZERISO GitHub**
+**9 — Help — Go to Repository**
 
-Opens the project repository.
+Opens the official IDMAN project repository:
+
+https://github.com/zzeriso/IDMAN
 
 **0 — Exit**
 
 Closes the utility.
+
+---
 
 ## Command-Line Options
 
@@ -119,6 +136,8 @@ The following switches allow unattended execution:
 
 Unattended operations automatically close after a two-second delay.
 
+---
+
 ## System Requirements
 
 - Windows 7, 8, 8.1, 10 and 11.
@@ -128,6 +147,8 @@ Unattended operations automatically close after a two-second delay.
 - winget (App Installer) for direct installation. Optional; the official download page is used as a fallback.
 - Supports x86, x64 and ARM64 architectures.
 
+---
+
 ## Technical Overview
 
 IDM stores its trial and activation information in per-user `DownloadManager` registry values and CLSID entries under the appropriate `HKCU` and `HKU` registry branches.
@@ -136,11 +157,13 @@ IDMAN identifies the active user SID and checks the corresponding registry hives
 
 The utility also handles registry ownership and permissions when applying its trial-freeze and activation operations.
 
-Before destructive operations, relevant CLSID registry entries are exported to `%SystemRoot%\Temp` for backup and possible manual restoration.
+Before destructive operations, relevant CLSID registry entries are exported to `%SystemRoot%\Temp\` for backup and possible manual restoration.
 
 For winget installation, the script resolves the executable through its full path because its startup process modifies `PATH`. The WindowsApps directory is preserved to maintain access to the winget alias.
 
 PowerShell code is embedded directly inside the batch file and extracted using marker lines, keeping the utility portable and self-contained.
+
+---
 
 ## Notes & Limitations
 
@@ -156,11 +179,13 @@ PowerShell code is embedded directly inside the batch file and extracted using m
 
 ```powershell
 $p = 'C:\path\to\IDMAN.cmd'
-$t = [IO.File]::ReadAllText($p) -replace "\`r\`n","\`n" -replace "\`r","\`n"
-$t = $t.TrimEnd("\`n") + "\`n\`n"
-[IO.File]::WriteAllText($p, ($t -replace "\`n","\`r\`n"), [Text.Encoding]::ASCII)
+$t = [IO.File]::ReadAllText($p) -replace "`r`n","`n" -replace "`r","`n"
+$t = $t.TrimEnd("`n") + "`n`n"
+[IO.File]::WriteAllText($p, ($t -replace "`n","`r`n"), [Text.Encoding]::ASCII)
 ```
 
 ---
 
-**Project:** [github.com/zzeriso](https://github.com/zzeriso)
+**Project:** [github.com/zzeriso/IDMAN](https://github.com/zzeriso/IDMAN)
+
+**Maintainer:** [ZERISO](https://github.com/zzeriso)
