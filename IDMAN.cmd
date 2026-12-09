@@ -4,7 +4,7 @@ title IDMAN Utility - ZERISO
 color 0D
 
 ::----------------------------------------------------------------------------
-::  IDMAN Utility + IDM Activation Script (IAS)
+::  IDMAN Utility + IDM Activation Script (IDMAN)
 ::  Maintained by ZERISO  --  Git: https://github.com/zzeriso/IDMAN
 ::
 ::  Detect, launch, close, diagnose, install,
@@ -14,7 +14,7 @@ color 0D
 ::----------------------------------------------------------------------------
 ::  01. CONFIG
 ::----------------------------------------------------------------------------
-set "version=4.0"
+set "version=5.0"
 set "REPO_URL=https://github.com/zzeriso"
 set "OFFICIAL_SITE=https://github.com/zzeriso/IDMAN"
 set "OFFICIAL_URL=https://www.internetdownloadmanager.com/download.html"
@@ -326,9 +326,11 @@ title  IDMAN Utility - ZERISO
 if not defined terminal mode 92, 45 2>nul
 call :DetectIDM
 echo:
-call :_color %_Purple% "================================================================"
-call :_color %_PurpleB% "                    IDMAN UTILITY By ZERISO                     "
-call :_color %_Purple% "================================================================"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+::call :_color %_Purple% "================================================================"
+call :_color %_PurpleB% "                              IDMAN UTILITY By ZERISO                              "
+::call :_color %_Purple% "================================================================"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
 if defined IDM_EXE (
 echo  - IDM status   : Installed
 echo  - Location     : "!IDM_EXE!"
@@ -339,36 +341,79 @@ echo  IDM status   : Not detected
 if defined IDM_SERIAL (echo  Registration : !IDM_SERIAL!) else (echo  - Registration : no serial set)
 if defined IDM_FREEZE echo  - Trial freeze : !IDM_FREEZE!
 ::----------------------------------------------------------------
-call :_color %_Purple% "----------------------------------------------------------------"
-call :_color %_Purple% "  [1] Launch Internet Download Manager"
-call :_color %_Purple% "  [2] Close IDM"
-call :_color %_Purple% "  [3] Refresh installation detection"
-call :_color %_Purple% "  [4] Run system and IDM diagnostics [*stable: new feature/updated]"
-call :_color %_Purple% "  [5] Activate IDM / registration [beta: early testing stage]"
-call :_color %_Purple% "  [6] Freeze 30 day trial period"
-call :_color %_Purple% "  [7] Reset activation / trial"
-call :_color %_Purple% "  [8] Direct Install IDM [*stable: new feature]"
-call :_color %_Purple% "  [9] Help - Go to Repo [*modified upon request]"
-call :_color %_Purple% "  [0] Exit [BUH-BYE ZERISO^!^!^!]"
-call :_color %_Purple% "----------------------------------------------------------------"
+::call :_color %_Green% " - [C] Changelog"
+::call :_color %_Green% " - IDMAN version: 5.0"
+::call :_color %_Green% " - updates:"
+::call :_color %_Green% " - fixes:"
+::call :_color %_Green% " - new features:"
+::----------------------------------------------------------------
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+::call :_color2 %_Green%  "  [C] Changelog: new features/enhancements, changes/updates, fixes/improvements"
+call :_color2 %_Green%  "  [C] Changelog: What's New in This Version"
+call :_color2 %_Green%  "  [-] IDMAN Version: 5.0"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+call :_color2 %_Purple% "  [1] Direct Install IDM " %_Green% "[*stable: new feature]"
+call :_color2 %_Purple% "  [2] Refresh Installation detection"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+call :_color2 %_Purple% "  [3] Activate IDM / registration " %_Green% "[beta: early testing stage]"
+call :_color2 %_Purple% "  [4] Freeze 30 day trial period " %_Green% "[!recommended]"
+call :_color2 %_Purple% "  [5] Reset activation / trial"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+call :_color2 %_Purple% "  [6] Launch IDM"
+call :_color2 %_Purple% "  [7] Close IDM"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+call :_color2 %_Purple% "  [8] Run system and IDM diagnostics " %_Green% "[*stable: new feature/updated]"
+call :_color2 %_Purple% "  [9] Help - Go to Repo " %_Green% "[*modified upon request]"
+call :_color2 %_Purple% "  [0] Exit - BUH-BYE ZERISO!!!"
+call :_color %_Purple% "------------------------------------------------------------------------------------"
 call :_color2 %_Purple% "  ZERISO'S GITHUB: " %_Green% "!REPO_URL!"
-call :_color %_Purple% "----------------------------------------------------------------"
-choice /C 1234567890 /N /M " - Select an option: "
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+choice /C 1234567890C /N /M "-- Select an option: "
+if errorlevel 11 goto :Changelog
 if errorlevel 10 goto :END
 if errorlevel 9 goto :OPEN_SITE
-if errorlevel 8 goto :INSTALL_IDM
-if errorlevel 7 (set frz=0&set _reset=1&set _activate=0&set _freeze=0&goto :_reset)
-if errorlevel 6 (set frz=1&set _reset=0&set _activate=0&set _freeze=1&goto :_activate)
-if errorlevel 5 (set frz=0&set _reset=0&set _activate=1&set _freeze=0&goto :_activate)
-if errorlevel 4 goto :DIAGNOSTICS
-if errorlevel 3 goto :REFRESH
-if errorlevel 2 goto :CLOSE_IDM
-if errorlevel 1 goto :LAUNCH_IDM
+if errorlevel 8 goto :DIAGNOSTICS
+if errorlevel 7 goto :CLOSE_IDM
+if errorlevel 6 goto :LAUNCH_IDM
+if errorlevel 5 (set frz=0&set _reset=1&set _activate=0&set _freeze=0&goto :_reset)
+if errorlevel 4 (set frz=1&set _reset=0&set _activate=0&set _freeze=1&goto :_activate)
+if errorlevel 3 (set frz=0&set _reset=0&set _activate=1&set _freeze=0&goto :_activate)
+if errorlevel 2 goto :REFRESH
+if errorlevel 1 goto :INSTALL_IDM
 goto :MENU
 
 ::----------------------------------------------------------------------------
 ::  11. ACTIONS
 ::----------------------------------------------------------------------------
+
+::----------------------------------------------------------------------------
+::  [11.00] Changelog
+::----------------------------------------------------------------------------
+:Changelog
+cls
+echo:
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+call :_color %_Green% " - [C] Changelog"
+call :_color %_Green% "     - IDMAN Version: 5.0"
+call :_color %_Green% "     - New Features:"
+call :_color %_Green% "         - Added Direct IDM Installation [Stable]."
+call :_color %_Green% "         - Added System and IDM Diagnostics [Stable]."
+call :_color %_Green% "     - Updates:"
+call :_color %_Green% "         - Redesigned main menu with structured, step-based navigation."
+call :_color %_Green% "         - Reorganized menu into functional sections."
+call :_color %_Green% "         - Updated Help option to link to the official IDMAN repository."
+call :_color %_Green% "         - Improved System and IDM Diagnostics."
+call :_color %_Green% "         - Refined colors and menu presentation."
+call :_color %_Green% "     - Fixes:"
+call :_color %_Green% "         - Fixed duplicate CMD and PowerShell windows."
+call :_color %_Green% "         - Fixed colors on the simulated serial/registration screen."
+call :_color %_Green% "         - Improved code readability and organization."
+call :_color %_Green% "     - Testing:"
+call :_color %_Green% "         - Tested all menu options for functionality."
+call :_color %_Purple% "------------------------------------------------------------------------------------"
+echo:
+pause
+goto :MENU
 
 ::----------------------------------------------------------------------------
 ::  [11.01] Launch IDM
